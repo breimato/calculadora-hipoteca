@@ -61,6 +61,7 @@ Tras `npm run dev`, abre la URL que indique Vite (normalmente `http://localhost:
 | `npm run build` | Compila TypeScript y genera la carpeta `dist/` |
 | `npm run preview` | Sirve el build de producción localmente |
 | `npm test` | Ejecuta los tests unitarios con Vitest |
+| `npm run deploy:ftp` | Build de producción y subida a SiteGround por FTP |
 
 ## Estructura del proyecto
 
@@ -182,13 +183,33 @@ Caso principal: `execute_whenGrossPriceMadrid250k_thenMonthlyPaymentCloseTo898`.
 
 ## Despliegue
 
-El proyecto genera archivos estáticos en `dist/`:
+### Producción (breimato.es)
+
+La app está publicada en **https://breimato.es/hipoteca/**
+
+### FTP (SiteGround)
+
+1. Copia `.env.deploy.example` → `.env.deploy.local` y rellena las credenciales FTP (no commitear).
+2. Despliega:
 
 ```bash
-npm run build
+npm run deploy:ftp
 ```
 
-Puedes desplegar `dist/` en cualquier hosting estático (Netlify, Vercel, GitHub Pages, nginx, etc.). No hay variables de entorno ni API que configurar.
+Variables relevantes:
+
+| Variable | Valor en producción |
+|----------|---------------------|
+| `FTP_REMOTE_DIR` | `breimato.es/public_html/hipoteca` |
+| `VITE_BASE_PATH` | `/hipoteca/` |
+
+El script hace `npm run build` con `VITE_BASE_PATH` y sube `dist/` por FTP con `basic-ftp`.
+
+### Build manual
+
+```bash
+VITE_BASE_PATH=/hipoteca/ npm run build
+```
 
 ## Accesibilidad y calidad web
 

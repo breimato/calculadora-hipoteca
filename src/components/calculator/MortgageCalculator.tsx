@@ -180,7 +180,8 @@ export function MortgageCalculator() {
 
           <div className="calculator-form__row">
             <Input
-              label="Aportación inicial"
+              label="Aportación inicial (%)"
+              suffix="%"
               type="number"
               inputMode="decimal"
               min={0}
